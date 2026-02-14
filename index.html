@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>for you 💗</title>
+    <meta name="description" content="a soft little something, made with love." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Comfortaa:wght@300;400;500;600&family=Patrick+Hand&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --blush: #f4c2c2;
+            --rose: #e8a0a0;
+            --cream: #fdf2ef;
+            --charcoal: #4a3f45;
+            --muted: #8a7e84;
+            --heart: #d4737e;
+            --pink-cheek: #f5b0b0;
+        }
+
+        body {
+            font-family: 'Comfortaa', sans-serif;
+            color: var(--charcoal);
+            overflow-x: hidden;
+            min-height: 100vh;
+            background: var(--cream);
+        }
+
+        /* ===== SOLID BG + GRID ===== */
+        .bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: #fdf2ef;
+        }
+
+        /* dot grid */
+        .bg::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(190, 160, 175, 0.38) 1.4px, transparent 1.4px);
+            background-size: 32px 32px;
+            pointer-events: none;
+        }
+
+        /* grain */
+        .bg::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            opacity: 0.02;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 128px;
+            pointer-events: none;
+        }
+
+        /* ===== LOVE DOODLES BACKGROUND ===== */
+        .doodles {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .doodle {
+            position: absolute;
+            opacity: 0.25;
+            /* Even more visible */
+        }
+
+        .doodle.float {
+            animation: dFloat 18s ease-in-out infinite;
+        }
+
+        .doodle:nth-child(even) {
+            animation-direction: alternate-reverse;
+        }
+
+        .doodle:nth-child(3n) {
+            animation-duration: 22s;
+        }
+
+        .doodle:nth-child(5n) {
+            animation-duration: 15s;
+        }
+
+        @keyframes dFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(4deg);
+            }
+        }
+
+        /* sparkles cursor */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+            animation: sparkleOut 0.8s ease-out forwards;
+        }
+
+        @keyframes sparkleOut {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* bokeh particles */
+        .bokeh {
+            position: fixed;
+            pointer-events: none;
+            z-index: 2;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+            animation: drift var(--d, 15s) linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes drift {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(100px, 100px) scale(1.2);
+            }
+
+            100% {
+                transform: translate(-50px, 200px) scale(0.8);
+            }
+        }
+
+        /* ===== WRAP ===== */
+        .wrap {
+            position: relative;
+            z-index: 5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+        }
+
+        /* ===== SCREENS ===== */
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            gap: 18px;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        .fade {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        .fade.in {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+
+        /* ===== SCREEN 1 ===== */
+        #s1 {
+            gap: 10px;
+        }
+
+        .char-wrap {
+            position: relative;
+            width: 300px;
+            /* Increased from 240 */
+            height: 320px;
+            margin-bottom: 12px;
+        }
+
+        .cute-char {
+            width: 300px;
+            height: 320px;
+        }
+
+        /* Stickers on Screen 1 */
+        .sticker {
+            position: absolute;
+            z-index: 6;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.05));
+            animation: stickerFloat 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes stickerFloat {
+            from {
+                transform: translateY(0) rotate(-2deg);
+            }
+
+            to {
+                transform: translateY(-8px) rotate(2deg);
+            }
+        }
+
+        .for-label {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            transform: rotate(4deg);
+        }
+
+        .title {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(2.2rem, 8vw, 3.6rem);
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+
+        .sub {
+            font-family: 'Patrick Hand', cursive;
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            color: var(--muted);
+        }
+
+        .tap-btn {
+            font-family: 'Comfortaa', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 400;
+            color: var(--muted);
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            padding: 11px 28px;
+            border-radius: 40px;
+            border: 1.5px dashed rgba(212, 115, 126, 0.3);
+            background: rgba(255, 255, 255, 0.4);
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .tap-btn:hover {
+            background: rgba(244, 194, 194, 0.2);
+            border-color: rgba(212, 115, 126, 0.5);
+        }
+
+        .pulse {
+            animation: pulse 2.8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* ===== SCREEN 2 ===== */
+        .note-area {
+            padding: 30px 10px;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .note-area::before {
+            content: '♡';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.3rem;
+            color: var(--blush);
+            opacity: 0.6;
+        }
+
+        .note-text {
+            font-family: 'Patrick Hand', cursive;
+            font-size: clamp(1.2rem, 4vw, 1.45rem);
+            line-height: 2.3;
+            color: var(--charcoal);
+            white-space: pre-line;
+        }
+
+        .note-line {
+            width: 60px;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, var(--blush), transparent);
+            margin: 6px auto 0;
+        }
+
+        .icons {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+        }
+
+        .ic {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            background: none;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            position: relative;
+        }
+
+        .ic:hover {
+            background: rgba(244, 194, 194, 0.15);
+            transform: scale(1.14);
+        }
+
+        .ic:active {
+            transform: scale(0.9);
+        }
+
+        .secret {
+            font-family: 'Caveat', cursive;
+            font-size: 1.15rem;
+            color: var(--heart);
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.7s ease, max-height 0.5s ease;
+        }
+
+        .secret.show {
+            opacity: 1;
+            max-height: 40px;
+        }
+
+        .ic .ring {
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(244, 194, 194, 0.5), transparent 65%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .ic.blushed .ring {
+            opacity: 1;
+        }
+
+        .mh {
+            position: absolute;
+            font-size: 11px;
+            pointer-events: none;
+            opacity: 0;
+            color: var(--heart);
+            animation: mhUp 1.5s ease-out forwards;
+        }
+
+        @keyframes mhUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.5);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-48px) scale(1.1);
+            }
+        }
+
+        .ic.beating {
+            animation: beat 0.7s ease;
+        }
+
+        @keyframes beat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            20% {
+                transform: scale(1.3);
+            }
+
+            40% {
+                transform: scale(1.05);
+            }
+
+            60% {
+                transform: scale(1.2);
+            }
+        }
+
+        .petal {
+            position: fixed;
+            width: 9px;
+            height: 11px;
+            border-radius: 50% 0 50% 50%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* ===== SCREEN 3 ===== */
+        .val-area {
+            padding: 30px 10px;
+            max-width: 400px;
+        }
+
+        .q-text {
+            font-family: 'Patrick Hand', cursive;
+            font-size: clamp(1.1rem, 3.5vw, 1.25rem);
+            color: var(--muted);
+            line-height: 2;
+        }
+
+        .q-big {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(1.8rem, 6vw, 2.6rem);
+            font-weight: 700;
+            color: var(--charcoal);
+            margin: 6px 0 10px;
+        }
+
+        .btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .btn {
+            font-family: 'Comfortaa', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 13px 36px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.35s ease;
+        }
+
+        .btn-y {
+            background: linear-gradient(135deg, var(--blush), var(--rose));
+            color: #fff;
+            box-shadow: 0 4px 18px rgba(212, 115, 126, 0.25);
+        }
+
+        .btn-y:hover {
+            box-shadow: 0 6px 30px rgba(212, 115, 126, 0.4);
+            transform: scale(1.06);
+        }
+
+        /* poetic hint on no */
+        .no-poem {
+            font-family: 'Caveat', cursive;
+            font-size: 1.15rem;
+            color: var(--heart);
+            opacity: 0;
+            min-height: 28px;
+            margin-top: 8px;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            transform: translateY(6px);
+        }
+
+        .no-poem.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn-n {
+            background: transparent;
+            color: var(--muted);
+            border: 1.5px dashed rgba(122, 104, 114, 0.25);
+            min-width: 100px;
+        }
+
+        .btn-n:hover {
+            transform: translate(16px, -6px) rotate(3deg);
+        }
+
+        /* ===== SCREEN 4 — FINAL WITH DANCING CHARACTER ===== */
+        #s4 {
+            gap: 24px;
+        }
+
+        .final-msg {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(1.6rem, 5.5vw, 2.4rem);
+            font-weight: 600;
+            line-height: 1.8;
+            color: var(--charcoal);
+        }
+
+        .final-small {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1rem;
+            color: var(--muted);
+        }
+
+        /* Dancing character */
+        .dancer-wrap {
+            width: 160px;
+            height: 180px;
+            position: relative;
+        }
+
+        .dancer-body {
+            animation: danceBounce 1s ease-in-out infinite;
+        }
+
+        @keyframes danceBounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .left-arm {
+            transform-origin: 58px 108px;
+            animation: armWaveL 0.6s ease-in-out infinite alternate;
+        }
+
+        .right-arm {
+            transform-origin: 102px 108px;
+            animation: armWaveR 0.6s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes armWaveL {
+            0% {
+                transform: rotate(-15deg);
+            }
+
+            100% {
+                transform: rotate(25deg);
+            }
+        }
+
+        @keyframes armWaveR {
+            0% {
+                transform: rotate(15deg);
+            }
+
+            100% {
+                transform: rotate(-25deg);
+            }
+        }
+
+        /* glow on YES */
+        .glow-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 4;
+            background: radial-gradient(ellipse at center, rgba(244, 194, 194, 0.3), transparent 65%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s ease;
+        }
+
+        .glow-layer.on {
+            opacity: 1;
+        }
+
+        canvas#celeb {
+            position: fixed;
+            inset: 0;
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        .ft {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            text-align: center;
+            padding: 14px;
+            font-family: 'Comfortaa', sans-serif;
+            font-size: 0.62rem;
+            color: rgba(122, 104, 114, 0.3);
+            letter-spacing: 2px;
+            z-index: 5;
+        }
+
+        @media (max-width: 500px) {
+            .wrap {
+                padding: 28px 16px;
+            }
+
+            .char-wrap {
+                width: 190px;
+                height: 220px;
+            }
+
+            .cute-char {
+                width: 190px;
+                height: 220px;
+            }
+
+            .for-label {
+                font-size: 1.2rem;
+                right: -14px;
+            }
+
+            .ic {
+                width: 52px;
+                height: 52px;
+                font-size: 1.3rem;
+            }
+
+            .dancer-wrap {
+                width: 130px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg"></div>
+
+    <!-- ===== LOVE DOODLES BACKGROUND ===== -->
+    <div class="doodles">
+        <!-- hearts -->
+        <svg class="doodle float" style="top:4%;left:6%;width:34px" viewBox="0 0 40 40">
+            <path d="M20 35C5 25 2 15 10 9c4-3 8-1 10 3 2-4 6-6 10-3 8 6 5 16-10 26z" fill="none" stroke="#e8a0a0"
+                stroke-width="1.3" stroke-linecap="round" />
+        </svg>
+        <svg class="doodle float" style="top:12%;right:10%;width:28px;animation-delay:-3s" viewBox="0 0 40 40">
+            <path d="M20 35C5 25 2 15 10 9c4-3 8-1 10 3 2-4 6-6 10-3 8 6 5 16-10 26z" fill="none" stroke="#f4c2c2"
+                stroke-width="1.3" stroke-linecap="round" />
+        </svg>
+        <svg class="doodle float" style="top:55%;left:4%;width:30px;animation-delay:-8s" viewBox="0 0 40 40">
+            <path d="M20 35C5 25 2 15 10 9c4-3 8-1 10 3 2-4 6-6 10-3 8 6 5 16-10 26z" fill="none" stroke="#ddd0ec"
+                stroke-width="1.3" stroke-linecap="round" />
+        </svg>
+        <svg class="doodle float" style="top:78%;right:7%;width:26px;animation-delay:-12s" viewBox="0 0 40 40">
+            <path d="M20 35C5 25 2 15 10 9c4-3 8-1 10 3 2-4 6-6 10-3 8 6 5 16-10 26z" fill="none" stroke="#e8a0a0"
+                stroke-width="1.3" stroke-linecap="round" />
+        </svg>
+        <svg class="doodle float" style="top:35%;left:90%;width:22px;animation-delay:-5s" viewBox="0 0 40 40">
+            <path d="M20 35C5 25 2 15 10 9c4-3 8-1 10 3 2-4 6-6 10-3 8 6 5 16-10 26z" fill="none" stroke="#f4c2c2"
+                stroke-width="1.3" stroke-linecap="round" />
+        </svg>
+
+        <!-- kisses / lips -->
+        <svg class="doodle float" style="top:20%;left:85%;width:32px;animation-delay:-6s" viewBox="0 0 40 36">
+            <path d="M8 18c-4-6 2-14 10-10M32 18c4-6-2-14-10-10M20 8c-2 4-6 10-2 16 0 0 1 4 2 4s2-4 2-4c4-6 0-12-2-16z"
+                fill="none" stroke="#e8a0a0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <svg class="doodle float" style="top:65%;left:88%;width:28px;animation-delay:-14s" viewBox="0 0 40 36">
+            <path d="M8 18c-4-6 2-14 10-10M32 18c4-6-2-14-10-10M20 8c-2 4-6 10-2 16 0 0 1 4 2 4s2-4 2-4c4-6 0-12-2-16z"
+                fill="none" stroke="#f4c2c2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+
+        <!-- music notes -->
+        <svg class="doodle float" style="top:8%;left:45%;width:28px;animation-delay:-9s" viewBox="0 0 30 40">
+            <path d="M10 32V10l14-6v4L10 14" fill="none" stroke="#ddd0ec" stroke-width="1.3" stroke-linecap="round"
+                stroke-linejoin="round" />
+            <ellipse cx="7" cy="33" rx="5" ry="3.5" fill="none" stroke="#ddd0ec" stroke-width="1.3"
+                transform="rotate(-15 7 33)" />
+        </svg>
+        <svg class="doodle float" style="top:42%;right:4%;width:26px;animation-delay:-2s" viewBox="0 0 30 40">
+            <path d="M10 32V10l14-6v4L10 14" fill="none" stroke="#e8a0a0" stroke-width="1.3" stroke-linecap="round"
+                stroke-linejoin="round" />
+            <ellipse cx="7" cy="33" rx="5" ry="3.5" fill="none" stroke="#e8a0a0" stroke-width="1.3"
+                transform="rotate(-15 7 33)" />
+        </svg>
+        <svg class="doodle float" style="top:88%;left:20%;width:24px;animation-delay:-11s" viewBox="0 0 30 40">
+            <path d="M10 32V10l14-6v4L10 14" fill="none" stroke="#f4c2c2" stroke-width="1.3" stroke-linecap="round"
+                stroke-linejoin="round" />
+            <ellipse cx="7" cy="33" rx="5" ry="3.5" fill="none" stroke="#f4c2c2" stroke-width="1.3"
+                transform="rotate(-15 7 33)" />
+        </svg>
+
+        <!-- double music notes -->
+        <svg class="doodle float" style="top:70%;left:35%;width:32px;animation-delay:-7s" viewBox="0 0 36 40">
+            <path d="M8 32V12l20-7v4L8 16" fill="none" stroke="#ddd0ec" stroke-width="1.2" stroke-linecap="round" />
+            <ellipse cx="5.5" cy="33" rx="4.5" ry="3" fill="none" stroke="#ddd0ec" stroke-width="1.2"
+                transform="rotate(-12 5.5 33)" />
+            <ellipse cx="25.5" cy="26" rx="4.5" ry="3" fill="none" stroke="#ddd0ec" stroke-width="1.2"
+                transform="rotate(-12 25.5 26)" />
+            <line x1="28" y1="26" x2="28" y2="5" stroke="#ddd0ec" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+
+        <!-- x x (kisses text style) -->
+        <svg class="doodle float" style="top:30%;left:8%;width:32px;animation-delay:-4s" viewBox="0 0 40 20">
+            <path d="M4 4l8 12M12 4L4 16" fill="none" stroke="#f4c2c2" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M24 4l8 12M32 4l-8 12" fill="none" stroke="#f4c2c2" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <svg class="doodle float" style="top:85%;right:15%;width:28px;animation-delay:-15s" viewBox="0 0 40 20">
+            <path d="M4 4l8 12M12 4L4 16" fill="none" stroke="#e8a0a0" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M24 4l8 12M32 4l-8 12" fill="none" stroke="#e8a0a0" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+
+        <!-- tiny stars -->
+        <svg class="doodle float" style="top:15%;left:25%;width:22px;animation-delay:-10s" viewBox="0 0 24 24">
+            <path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z" fill="none" stroke="#f4c2c2" stroke-width="1"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <svg class="doodle float" style="top:48%;left:18%;width:18px;animation-delay:-13s" viewBox="0 0 24 24">
+            <path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z" fill="none" stroke="#ddd0ec" stroke-width="1"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <svg class="doodle float" style="top:92%;left:60%;width:20px;animation-delay:-1s" viewBox="0 0 24 24">
+            <path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z" fill="none" stroke="#e8a0a0" stroke-width="1"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+
+        <!-- envelope / love letter -->
+        <svg class="doodle float" style="top:58%;left:50%;width:30px;animation-delay:-6s" viewBox="0 0 36 28">
+            <rect x="2" y="6" width="32" height="20" rx="3" fill="none" stroke="#f4c2c2" stroke-width="1.2" />
+            <path d="M2 6l16 12L34 6" fill="none" stroke="#f4c2c2" stroke-width="1.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg>
+
+        <!-- mushrooms -->
+        <svg class="doodle float" style="top:25%;left:15%;width:28px;animation-delay:-4s" viewBox="0 0 30 30">
+            <path d="M5 15 Q15 5 25 15" fill="none" stroke="#e8a0a0" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M12 15 V25 Q15 28 18 25 V15" fill="none" stroke="#e8a0a0" stroke-width="1.5"
+                stroke-linecap="round" />
+            <circle cx="10" cy="11" r="1.5" fill="#e8a0a0" opacity="0.6" />
+            <circle cx="20" cy="11" r="1.5" fill="#e8a0a0" opacity="0.6" />
+        </svg>
+        <svg class="doodle float" style="top:70%;right:25%;width:32px;animation-delay:-10s" viewBox="0 0 30 30">
+            <path d="M5 15 Q15 5 25 15" fill="none" stroke="#f4c2c2" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M12 15 V25 Q15 28 18 25 V15" fill="none" stroke="#f4c2c2" stroke-width="1.5"
+                stroke-linecap="round" />
+            <circle cx="15" cy="10" r="1.5" fill="#f4c2c2" opacity="0.6" />
+        </svg>
+
+        <!-- small hearts filled -->
+        <svg class="doodle" style="top:25%;left:72%;width:14px;opacity:0.05" viewBox="0 0 20 20">
+            <path d="M10 18C3 13 1 8 5 5c2-1.5 4-.5 5 1.5C11 4.5 13 3.5 15 5c4 3 2 8-5 13z" fill="#e8a0a0" />
+        </svg>
+        <svg class="doodle" style="top:62%;left:14%;width:12px;opacity:0.05" viewBox="0 0 20 20">
+            <path d="M10 18C3 13 1 8 5 5c2-1.5 4-.5 5 1.5C11 4.5 13 3.5 15 5c4 3 2 8-5 13z" fill="#ddd0ec" />
+        </svg>
+        <svg class="doodle" style="top:40%;left:60%;width:10px;opacity:0.04" viewBox="0 0 20 20">
+            <path d="M10 18C3 13 1 8 5 5c2-1.5 4-.5 5 1.5C11 4.5 13 3.5 15 5c4 3 2 8-5 13z" fill="#f4c2c2" />
+        </svg>
+    </div>
+
+    <!-- bokeh particles overlay -->
+    <div id="bokeh-container" style="position:fixed; inset:0; pointer-events:none; z-index:2;"></div>
+
+    <div class="glow-layer" id="glow"></div>
+    <canvas id="celeb"></canvas>
+
+    <div class="wrap">
+
+        <!-- SCREEN 1 -->
+        <div class="screen active" id="s1">
+            <div class="char-wrap fade" id="charWrap">
+                <!-- Floating Stickers around the character -->
+                <div class="sticker" style="top: -5%; left: -20%; width: 55px; animation-delay: 0s;">
+                    <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 15 Q15 5 25 15" fill="#ffb7b7" stroke="#d4737e" stroke-width="2" />
+                        <path d="M11 15 V25 Q15 28 19 25 V15" fill="#fff" stroke="#d4737e" stroke-width="2" />
+                        <circle cx="10" cy="11" r="1.5" fill="#fff" opacity="0.8" />
+                        <circle cx="20" cy="11" r="1.5" fill="#fff" opacity="0.8" />
+                    </svg>
+                    <div
+                        style="font-size: 11px; color: #d4737e; text-align: center; margin-top: -3px; font-family: Caveat; font-weight: bold;">
+                        mushroom</div>
+                </div>
+                <div class="sticker" style="top: 75%; right: -25%; width: 50px; animation-delay: -1.5s;">
+                    <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 15 Q15 5 25 15" fill="#c4a5ff" stroke="#7b5ebc" stroke-width="2" />
+                        <path d="M11 15 V25 Q15 28 19 25 V15" fill="#fff" stroke="#7b5ebc" stroke-width="2" />
+                        <circle cx="15" cy="10" r="1.8" fill="#fff" opacity="0.8" />
+                    </svg>
+                    <div
+                        style="font-size: 11px; color: #7b5ebc; text-align: center; margin-top: -3px; font-family: Caveat; font-weight: bold;">
+                        lucky</div>
+                </div>
+                <div class="sticker" style="top: 40%; left: -28%; width: 38px; animation-delay: -2s;">
+                    <svg viewBox="0 0 40 40">
+                        <path d="M20 35C5 25 2 15 10 9c4-3 8-1 10 3 2-4 6-6 10-3 8 6 5 16-10 26z" fill="#ff99aa"
+                            stroke="#d4737e" stroke-width="1.8" />
+                    </svg>
+                </div>
+                <div class="sticker" style="top: 15%; right: -22%; width: 42px; animation-delay: -0.7s;">
+                    <svg viewBox="0 0 40 40">
+                        <path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z" fill="#fff9b0" stroke="#d4c000"
+                            stroke-width="1.8" />
+                    </svg>
+                </div>
+
+                <svg class="cute-char" viewBox="0 0 240 270" xmlns="http://www.w3.org/2000/svg">
+                    <!-- body -->
+                    <ellipse cx="120" cy="190" rx="42" ry="54" fill="#fefaf6" stroke="#c8b8bb" stroke-width="1.8" />
+                    <!-- head -->
+                    <circle cx="120" cy="90" r="62" fill="#fefaf6" stroke="#c8b8bb" stroke-width="2" />
+                    <!-- ears -->
+                    <ellipse cx="78" cy="48" rx="18" ry="26" fill="#fefaf6" stroke="#c8b8bb" stroke-width="1.8"
+                        transform="rotate(-12 78 48)" />
+                    <ellipse cx="162" cy="48" rx="18" ry="26" fill="#fefaf6" stroke="#c8b8bb" stroke-width="1.8"
+                        transform="rotate(12 162 48)" />
+                    <!-- inner ears -->
+                    <ellipse cx="78" cy="50" rx="11" ry="17" fill="#f8ddd0" opacity="0.45"
+                        transform="rotate(-12 78 50)" />
+                    <ellipse cx="162" cy="50" rx="11" ry="17" fill="#f8ddd0" opacity="0.45"
+                        transform="rotate(12 162 50)" />
+                    <!-- eyes -->
+                    <circle cx="100" cy="86" r="6" fill="#3a2f35" />
+                    <circle cx="140" cy="86" r="6" fill="#3a2f35" />
+                    <!-- big sparkles -->
+                    <circle cx="102" cy="83" r="2.5" fill="#fff" />
+                    <circle cx="142" cy="83" r="2.5" fill="#fff" />
+                    <!-- happy smile -->
+                    <path d="M110 102 Q120 112 130 102" fill="none" stroke="#3a2f35" stroke-width="2.5"
+                        stroke-linecap="round" />
+                    <!-- LEFT ARM -->
+                    <path d="M82 175 Q45 140 28 105" fill="none" stroke="#c8b8bb" stroke-width="2"
+                        stroke-linecap="round" />
+                    <circle cx="26" cy="103" r="5" fill="#fefaf6" stroke="#c8b8bb" stroke-width="1.2" />
+                    <!-- RIGHT ARM -->
+                    <path d="M158 175 Q180 150 176 122" fill="none" stroke="#c8b8bb" stroke-width="2"
+                        stroke-linecap="round" />
+                    <circle cx="177" cy="120" r="5" fill="#fefaf6" stroke="#c8b8bb" stroke-width="1.2" />
+
+                    <!-- ====== SUNFLOWER (Bigger & Golden) ====== -->
+                    <g transform="translate(8, 32) scale(1.2)">
+                        <path d="M18 40 Q20 52 18 66" fill="none" stroke="#6a9e5c" stroke-width="2.5"
+                            stroke-linecap="round" />
+                        <path d="M18 52 Q26 46 30 52 Q24 56 18 52z" fill="#7db86e" />
+                        <!-- petals -->
+                        <g fill="#ffcc33">
+                            <ellipse cx="18" cy="18" rx="4" ry="12" transform="rotate(0 18 18)" />
+                            <ellipse cx="18" cy="18" rx="4" ry="12" transform="rotate(30 18 18)" />
+                            <ellipse cx="18" cy="18" rx="4" ry="12" transform="rotate(60 18 18)" />
+                            <ellipse cx="18" cy="18" rx="4" ry="12" transform="rotate(90 18 18)" />
+                            <ellipse cx="18" cy="18" rx="4" ry="12" transform="rotate(120 18 18)" />
+                            <ellipse cx="18" cy="18" rx="4" ry="12" transform="rotate(150 18 18)" />
+                        </g>
+                        <circle cx="18" cy="18" r="7.5" fill="#5c4033" />
+                        <circle cx="16" cy="16" r="1" fill="#fff" opacity="0.2" />
+                    </g>
+
+                    <!-- feet -->
+                    <ellipse cx="100" cy="242" rx="16" ry="8" fill="#fefaf6" stroke="#c8b8bb" stroke-width="1.3" />
+                    <ellipse cx="140" cy="242" rx="16" ry="8" fill="#fefaf6" stroke="#c8b8bb" stroke-width="1.3" />
+
+                    <!-- mushrooms at feet -->
+                    <g transform="translate(70, 230)">
+                        <path d="M0 5 Q5 0 10 5" fill="#f4c2c2" stroke="#d4737e" stroke-width="1" />
+                        <path d="M4 5 V9 M6 5 V9" stroke="#d4737e" stroke-width="1" />
+                    </g>
+                </svg>
+                <span class="for-label">for you ♡</span>
+            </div>
+            <div class="title fade" id="t1">hey you 💗</div>
+            <div class="sub fade" id="t2">i made something small for you</div>
+            <button class="tap-btn fade" id="tap1" onclick="goNote()">tap to continue</button>
+        </div>
+
+        <!-- SCREEN 2 -->
+        <div class="screen" id="s2">
+            <div class="note-area fade" id="noteArea">
+                <p class="note-text">i don’t need a sky full of stars
+                    when your eyes hold galaxies
+                    and your laugh sounds like
+                    the kind of music
+                    that makes flowers bloom
+
+                    you are my favorite almost-dream
+                    that turned all the way real</p>
+                <div class="note-line"></div>
+            </div>
+            <div class="icons fade" id="iconRow">
+                <button class="ic" onclick="doFlower(this)" title="flower">
+                    <svg viewBox="0 0 40 40" width="40" height="40">
+                        <circle cx="20" cy="20" r="6" fill="#fdf0e8" stroke="#e8a0a0" stroke-width="1.5" />
+                        <circle cx="20" cy="11" r="5" fill="#ffb7b7" opacity="0.8" />
+                        <circle cx="20" cy="29" r="5" fill="#ffb7b7" opacity="0.8" />
+                        <circle cx="11" cy="20" r="5" fill="#ffb7b7" opacity="0.8" />
+                        <circle cx="29" cy="20" r="5" fill="#ffb7b7" opacity="0.8" />
+                    </svg>
+                </button>
+                <button class="ic" onclick="doMush(this)" title="mushroom">
+                    <span class="ring"></span>
+                    <svg viewBox="0 0 40 40" width="40" height="40">
+                        <path d="M10 20 Q20 8 30 20" fill="#c4a5ff" stroke="#7b5ebc" stroke-width="1.8" />
+                        <path d="M16 20 V32 Q20 35 24 32 V20" fill="#fff" stroke="#7b5ebc" stroke-width="1.8" />
+                        <circle cx="15" cy="14" r="1.5" fill="#fff" opacity="0.6" />
+                        <circle cx="25" cy="14" r="1.5" fill="#fff" opacity="0.6" />
+                    </svg>
+                </button>
+                <button class="ic" onclick="doHeart(this)" title="heart">
+                    <svg viewBox="0 0 40 40" width="40" height="40">
+                        <path d="M20 35C5 25 2 15 10 9c4-3 8-1 10 3 2-4 6-6 10-3 8 6 5 16-10 26z" fill="#ff99aa"
+                            stroke="#d4737e" stroke-width="1.8" />
+                    </svg>
+                </button>
+            </div>
+            <div class="secret" id="secret">you found my soft spot</div>
+            <button class="tap-btn fade" id="tap2" onclick="goVal()">continue</button>
+        </div>
+
+        <!-- SCREEN 3 -->
+        <div class="screen" id="s3">
+            <div class="val-area">
+                <p class="q-text fade" id="qi">so tell me something…</p>
+                <p class="q-big fade" id="qm">will you be my valentine?</p>
+                <div class="btns fade" id="brow">
+                    <button class="btn btn-y" onclick="doYes()">yes 💗</button>
+                    <button class="btn btn-n" id="btnN">no</button>
+                </div>
+                <p class="no-poem" id="noPoem"></p>
+            </div>
+        </div>
+
+        <!-- SCREEN 4 — DANCING CHARACTER -->
+        <div class="screen" id="s4">
+            <div class="dancer-wrap fade" id="dancerWrap">
+                <svg viewBox="0 0 160 180" width="160" height="180" xmlns="http://www.w3.org/2000/svg">
+                    <g class="dancer-body">
+                        <!-- body -->
+                        <ellipse cx="80" cy="138" rx="24" ry="30" fill="#fefaf6" stroke="#c8b8bb" stroke-width="1.8" />
+                        <!-- head -->
+                        <circle cx="80" cy="62" r="42" fill="#fefaf6" stroke="#3a2f35" stroke-width="2.2" />
+                        <!-- eyes -->
+                        <circle cx="68" cy="60" r="4.5" fill="#3a2f35" />
+                        <circle cx="92" cy="60" r="4.5" fill="#3a2f35" />
+                        <!-- eye sparkles -->
+                        <circle cx="69.5" cy="58.5" r="1.6" fill="#fff" />
+                        <circle cx="93.5" cy="58.5" r="1.6" fill="#fff" />
+                        <!-- blush -->
+                        <ellipse cx="58" cy="72" rx="9" ry="5.5" fill="#f5b0b0" opacity="0.5" />
+                        <ellipse cx="102" cy="72" rx="9" ry="5.5" fill="#f5b0b0" opacity="0.5" />
+                        <!-- smile — happy w -->
+                        <path d="M72 74 Q76 80 80 74 Q84 80 88 74" fill="none" stroke="#3a2f35" stroke-width="1.8"
+                            stroke-linecap="round" />
+                        <!-- left arm — waving -->
+                        <g class="left-arm">
+                            <path d="M58 118 Q38 105 30 88" fill="none" stroke="#c8b8bb" stroke-width="2"
+                                stroke-linecap="round" />
+                            <!-- hand -->
+                            <circle cx="28" cy="86" r="5" fill="#fefaf6" stroke="#c8b8bb" stroke-width="1.2" />
+                        </g>
+                        <!-- right arm — waving -->
+                        <g class="right-arm">
+                            <path d="M102 118 Q122 105 130 88" fill="none" stroke="#c8b8bb" stroke-width="2"
+                                stroke-linecap="round" />
+                            <circle cx="132" cy="86" r="5" fill="#fefaf6" stroke="#c8b8bb" stroke-width="1.2" />
+                        </g>
+                        <!-- feet -->
+                        <ellipse cx="68" cy="166" rx="12" ry="6" fill="#fefaf6" stroke="#c8b8bb" stroke-width="1.2" />
+                        <ellipse cx="92" cy="166" rx="12" ry="6" fill="#fefaf6" stroke="#c8b8bb" stroke-width="1.2" />
+                    </g>
+                </svg>
+            </div>
+            <p class="final-msg fade" id="fm">i knew it 💗<br>best decision ever made</p>
+            <p class="final-small fade" id="fs">— forever yours</p>
+        </div>
+
+    </div>
+
+    <footer class="ft">made with a hopeful heart</footer>
+
+    <script>
+        var $ = function (s) { return document.querySelector(s); };
+        var $$ = function (s) { return document.querySelectorAll(s); };
+        function rand(a, b) { return Math.random() * (b - a) + a; }
+
+        function fadeIn(el, delay) {
+            setTimeout(function () { if (el) el.classList.add('in'); }, delay);
+        }
+
+        /* ========= OPENING ========= */
+        window.addEventListener('DOMContentLoaded', function () {
+            fadeIn($('#charWrap'), 200);
+            fadeIn($('#t1'), 800);
+            fadeIn($('#t2'), 2000);
+            fadeIn($('#tap1'), 3200);
+        });
+        setTimeout(function () {
+            fadeIn($('#charWrap'), 0);
+            fadeIn($('#t1'), 400);
+            fadeIn($('#t2'), 1200);
+            fadeIn($('#tap1'), 2200);
+        }, 500);
+
+        /* ========= SCREENS ========= */
+        function show(id) {
+            $$('.screen').forEach(function (s) { s.classList.remove('active'); });
+            $(id).classList.add('active');
+        }
+
+        function goNote() {
+            show('#s2');
+            fadeIn($('#noteArea'), 300);
+            fadeIn($('#iconRow'), 1400);
+            fadeIn($('#tap2'), 2200);
+        }
+
+        function doFlower(el) {
+            var rect = el.getBoundingClientRect();
+            var cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+            var cols = ['#f4c2c2', '#f8ddd0', '#ddd0ec', '#e8a0a0', '#fdf0e8'];
+            for (var i = 0; i < 10; i++) {
+                var p = document.createElement('div');
+                p.className = 'petal';
+                p.style.background = cols[Math.floor(rand(0, cols.length))];
+                p.style.left = cx + 'px'; p.style.top = cy + 'px';
+                document.body.appendChild(p);
+                var dx = rand(-70, 70), dy = rand(50, 170);
+                p.animate([
+                    { opacity: 0.8, transform: 'translate(0,0) rotate(0deg)' },
+                    { opacity: 0, transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(' + rand(60, 280) + 'deg)' }
+                ], { duration: rand(1200, 2000), easing: 'ease-out', fill: 'forwards' });
+                setTimeout(function (e) { e.remove(); }.bind(null, p), 2200);
+            }
+            $('#secret').classList.add('show');
+        }
+
+        function doMush(el) {
+            el.classList.add('blushed');
+            // growing effect
+            for (var i = 0; i < 5; i++) {
+                var m = document.createElement('div');
+                m.className = 'mh';
+                m.style.left = rand(5, 50) + 'px';
+                m.style.bottom = '100%';
+                m.style.position = 'absolute';
+                m.innerHTML = '<svg width="14" height="14" viewBox="0 0 20 20"><path d="M2 10 Q10 0 18 10" fill="none" stroke="#e8a0a0" stroke-width="2"/><path d="M8 10 V18 Q10 21 12 18 V10" fill="none" stroke="#e8a0a0" stroke-width="2"/></svg>';
+                el.appendChild(m);
+                m.animate([
+                    { transform: 'translateY(10px) scale(0)', opacity: 0 },
+                    { transform: 'translateY(-15px) scale(1.2)', opacity: 1 },
+                    { transform: 'translateY(-30px) scale(1)', opacity: 0 }
+                ], { duration: 1200, easing: 'ease-out' });
+                setTimeout(function (node) { node.remove(); }, 1200, m);
+            }
+            setTimeout(function () { el.classList.remove('blushed'); }, 2000);
+        }
+
+        function doHeart(el) {
+            el.classList.remove('beating'); el.offsetWidth;
+            el.classList.add('beating');
+            setTimeout(function () { el.classList.remove('beating'); }, 800);
+        }
+
+        function goVal() {
+            show('#s3');
+            fadeIn($('#qi'), 300);
+            fadeIn($('#qm'), 1600);
+            fadeIn($('#brow'), 2400);
+        }
+
+        var noTexts = ['no', 'not yet', 'hmm', 'think again', 'try once more', 'yes 💗'];
+        var noPoems = [
+            'even the moon chose the sky, choose me too ♡',
+            'roses blush when they see us together',
+            'my heart wrote your name in invisible ink',
+            'even stars get jealous of how you shine',
+            'you are the plot twist my heart needed',
+            'okay fine, i\'ll wait... but not for long 💗'
+        ];
+        var nIdx = 0;
+        var btnN = document.getElementById('btnN');
+        var noPoem = document.getElementById('noPoem');
+        function dodgeNo() {
+            nIdx = (nIdx + 1) % noTexts.length;
+            btnN.textContent = noTexts[nIdx];
+            btnN.style.transform = 'translate(' + rand(-28, 28) + 'px,' + rand(-10, 10) + 'px)';
+            noPoem.classList.remove('show');
+            noPoem.textContent = noPoems[nIdx];
+            setTimeout(function () { noPoem.classList.add('show'); }, 50);
+        }
+        btnN.addEventListener('click', dodgeNo);
+        btnN.addEventListener('mouseenter', dodgeNo);
+
+        function doYes() {
+            $('#glow').classList.add('on');
+            celebHearts();
+            setTimeout(function () {
+                show('#s4');
+                fadeIn($('#dancerWrap'), 200);
+                fadeIn($('#fm'), 600);
+                fadeIn($('#fs'), 1200);
+            }, 500);
+        }
+
+        function celebHearts() {
+            var c = document.getElementById('celeb');
+            var ctx = c.getContext('2d');
+            c.width = window.innerWidth; c.height = window.innerHeight;
+            function drawH(x, y, s) {
+                ctx.beginPath();
+                ctx.moveTo(x, y - s * 0.3);
+                ctx.bezierCurveTo(x - s * 0.5, y - s, x - s * 1.2, y - s * 0.4, x, y + s * 0.6);
+                ctx.moveTo(x, y - s * 0.3);
+                ctx.bezierCurveTo(x + s * 0.5, y - s, x + s * 1.2, y - s * 0.4, x, y + s * 0.6);
+            }
+            var hearts = [];
+            var cols = ['#d4737e', '#f4c2c2', '#e8a0a0', '#ddd0ec'];
+            for (var i = 0; i < 35; i++) {
+                hearts.push({
+                    x: rand(0, c.width), y: c.height + rand(20, 160),
+                    s: rand(5, 13), vy: rand(-1, -2.6), vx: rand(-0.35, 0.35),
+                    op: rand(0.12, 0.3), col: cols[Math.floor(rand(0, cols.length))],
+                    ph: rand(0, 6.28)
+                });
+            }
+            var fr = 0;
+            (function draw() {
+                ctx.clearRect(0, 0, c.width, c.height);
+                var alive = false;
+                for (var i = 0; i < hearts.length; i++) {
+                    var h = hearts[i];
+                    h.y += h.vy; h.x += h.vx + Math.sin(h.ph) * 0.2; h.ph += 0.012;
+                    if (fr > 100) h.op -= 0.002;
+                    if (h.op > 0 && h.y > -30) {
+                        alive = true;
+                        ctx.globalAlpha = Math.max(0, h.op);
+                        ctx.fillStyle = h.col;
+                        drawH(h.x, h.y, h.s);
+                        ctx.fill();
+                    }
+                }
+                ctx.globalAlpha = 1; fr++;
+                if (alive) requestAnimationFrame(draw);
+            })();
+        }
+
+        /* ========= SPARKLES CURSOR ========= */
+        document.addEventListener('mousemove', function (e) {
+            if (Math.random() < 0.15) {
+                var s = document.createElement('div');
+                s.className = 'sparkle';
+                s.style.left = e.clientX + 'px';
+                s.style.top = e.clientY + 'px';
+                s.style.background = 'hsl(' + rand(330, 360) + ', 80%, 90%)';
+                document.body.appendChild(s);
+                setTimeout(function () { s.remove(); }, 800);
+            }
+        });
+
+        /* ========= BOKEH EFFECTS ========= */
+        (function () {
+            var container = document.getElementById('bokeh-container');
+            for (var i = 0; i < 8; i++) {
+                var b = document.createElement('div');
+                b.className = 'bokeh';
+                var size = rand(100, 300);
+                b.style.width = size + 'px';
+                b.style.height = size + 'px';
+                b.style.left = rand(0, 100) + 'vw';
+                b.style.top = rand(0, 100) + 'vh';
+                b.style.setProperty('--d', rand(15, 30) + 's');
+                b.style.animationDelay = rand(-20, 0) + 's';
+                container.appendChild(b);
+            }
+        })();
+    </script>
+</body>
+
+</html>
